@@ -1,0 +1,12 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+
+if (PHP_VERSION_ID < 80300) {
+	fwrite(STDERR, "Slingshot needs PHP 8.3 or newer, this is PHP " . PHP_VERSION . ".\n");
+	exit(1);
+}
+
+require dirname(__DIR__) . '/src/bootstrap.php';
+
+exit((new Slingshot\Cli())->run(array_slice($argv, 1)));
