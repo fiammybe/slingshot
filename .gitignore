@@ -1,0 +1,6 @@
+/vendor/
+/composer.lock
+/slingshot.json
+/.mcp.json
+/.vscode/
+/tests/tmp/

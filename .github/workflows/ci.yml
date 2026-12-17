@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_mysql
+          coverage: none
+      - name: Lint
+        run: find bin src worker tests -name '*.php' -o -name slingshot -type f | xargs -n1 php -l > /dev/null
+      - name: Validate composer.json
+        run: composer validate --strict --no-check-lock
+      - name: Unit tests
+        run: php tests/run.php

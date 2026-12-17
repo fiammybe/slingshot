@@ -1,0 +1,28 @@
+{
+	"name": "impresscms/slingshot",
+	"description": "Development-time LLM integration for ImpressCMS: a local MCP server, agent instructions and guidelines for Claude Code and GitHub Copilot",
+	"type": "library",
+	"license": "MIT",
+	"keywords": ["impresscms", "mcp", "ai", "llm", "dev"],
+	"require": {
+		"php": "^8.3",
+		"ext-json": "*",
+		"ext-pdo": "*"
+	},
+	"suggest": {
+		"ext-pdo_mysql": "Needed by the database tools",
+		"ext-pdo_sqlite": "Needed by the docs search (planned)"
+	},
+	"autoload": {
+		"psr-4": {
+			"Slingshot\\": "src/"
+		}
+	},
+	"bin": ["bin/slingshot"],
+	"scripts": {
+		"test": "php tests/run.php"
+	},
+	"config": {
+		"sort-packages": true
+	}
+}
